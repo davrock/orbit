@@ -248,9 +248,13 @@ function executeCommand() {
             lineDiv.className = 'terminal-line';
             
             if (lineIndex === 0) {
-                lineDiv.innerHTML = `<span class="prompt">$</span> orbit ${command}`;
+                const promptSpan = document.createElement('span');
+                promptSpan.className = 'prompt';
+                promptSpan.textContent = '$';
+                lineDiv.appendChild(promptSpan);
+                lineDiv.appendChild(document.createTextNode(` orbit ${command}`));
             } else if (line.trim() === '') {
-                lineDiv.innerHTML = '&nbsp;';
+                lineDiv.textContent = '\u00a0';
             } else {
                 lineDiv.className = 'terminal-line output';
                 lineDiv.textContent = line;
