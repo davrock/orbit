@@ -48,7 +48,7 @@ const program = new Command();
 program
   .name('orbit')
   .description('🛸 ORBIT - Orchestrated Robotic Build & Integration Toolkit')
-  .version('1.0.0')
+  .version('1.1.0')
   .addHelpText('after', `
 Command Groups:
   Missions:   launch, repair, warp, mayday, preflight, shields-up, dock, transmit, apollo, ralph
@@ -90,9 +90,9 @@ Examples:
 
     console.log('');
     console.log('Quick start:');
-    console.log(`  ${colors.success('orbit launch')} "Add a feature"    Plan → implement → test → commit`);
-    console.log(`  ${colors.success('orbit repair')} "Fix a bug"        Debug → implement → test → commit`);
-    console.log(`  ${colors.success('orbit warp')}   "Quick change"     Implement → commit`);
+    console.log(`  ${colors.success('orbit launch')} "Add a feature"    Plan → implement → test → review`);
+    console.log(`  ${colors.success('orbit repair')} "Fix a bug"        Debug → implement → test`);
+    console.log(`  ${colors.success('orbit warp')}   "Quick change"     Implement`);
     console.log(`  ${colors.success('orbit doctor')}                    Check system health`);
     console.log('');
     console.log(`Run ${colors.secondary('orbit --help')} for all commands.`);
@@ -101,7 +101,7 @@ Examples:
 // Mission Control
 program
   .command('launch <task>')
-  .description('Full feature mission (plan → implement → test → review → commit)')
+  .description('Full feature mission (plan → implement → test → review)')
   .option('--dry-run', 'Show what would happen')
   .option('-i, --interactive', 'Confirm each phase')
   .option('--plan', 'Conduct planning interview before execution')
@@ -115,7 +115,7 @@ program
 
 program
   .command('repair <task>')
-  .description('Bug fix mission (debug → implement → test → commit)')
+  .description('Bug fix mission (debug → implement → test)')
   .option('--dry-run', 'Show what would happen')
   .option('--ecomode', 'Budget-conscious mode (30-50% savings)')
   .option('--cross-validate', 'Enable AI provider cross-validation')
@@ -124,7 +124,7 @@ program
 
 program
   .command('warp <task>')
-  .description('Minimal mission (implement → commit)')
+  .description('Minimal mission (implement)')
   .option('--dry-run', 'Show what would happen')
   .option('--plan', 'Conduct planning interview before execution')
   .option('--ecomode', 'Budget-conscious mode (30-50% savings)')
@@ -134,13 +134,13 @@ program
 
 program
   .command('mayday <task>')
-  .description('Emergency hotfix (debug → implement → commit)')
+  .description('Emergency hotfix (debug → implement)')
   .option('--dry-run', 'Show what would happen')
   .action((task, options) => handleMissionCommand('mayday', task, options));
 
 program
   .command('preflight <task>')
-  .description('TDD mission (test → implement → test → review → commit)')
+  .description('TDD mission (test → implement → test → review)')
   .option('--dry-run', 'Show what would happen')
   .action((task, options) => handleMissionCommand('preflight', task, options));
 
@@ -513,11 +513,11 @@ program
   .description('List all mission types')
   .action(() => {
     console.log(colors.secondary('🚀 Missions:'));
-    console.log('  launch      Full feature (plan → implement → test → review → commit)');
-    console.log('  repair      Bug fix (debug → implement → test → commit)');
-    console.log('  warp        Minimal (implement → commit)');
-    console.log('  mayday      Emergency hotfix (debug → implement → commit)');
-    console.log('  preflight   TDD (test → implement → test → review → commit)');
+    console.log('  launch      Full feature (plan → implement → test → review)');
+    console.log('  repair      Bug fix (debug → implement → test)');
+    console.log('  warp        Minimal (implement)');
+    console.log('  mayday      Emergency hotfix (debug → implement)');
+    console.log('  preflight   TDD (test → implement → test → review)');
     console.log('  shields-up  Security-focused development');
     console.log('  dock        API development');
     console.log('  transmit    Documentation only');

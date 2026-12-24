@@ -42,6 +42,7 @@
     <section id="quickstart" class="section">
         <div class="container">
             <h2>Quick Start</h2>
+            <p class="section-subtitle">Prerequisite: Node.js 20+ and the GitHub Copilot CLI installed and authenticated. A dry run previews a workflow without starting Copilot or editing source files; it may still record state under .orbit/.</p>
             <div class="install-options">
                 <div class="install-card">
                     <h3>📦 Install via npm</h3>
@@ -58,9 +59,30 @@
                     </div>
                 </div>
             </div>
+
+            <div class="usage-example">
+                <h3>First command in about 60 seconds</h3>
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <span class="terminal-dot red"></span>
+                        <span class="terminal-dot yellow"></span>
+                        <span class="terminal-dot green"></span>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-line"><span class="prompt">$</span> npm install -g @davrock/orbit</div>
+                        <div class="terminal-line"><span class="prompt">$</span> cd your-project</div>
+                        <div class="terminal-line"><span class="prompt">$</span> orbit init</div>
+                        <div class="terminal-line"><span class="prompt">$</span> orbit doctor</div>
+                        <div class="terminal-line"><span class="prompt">$</span> orbit launch --dry-run "add a health-check endpoint"</div>
+                        <div class="terminal-line output">Preview mission phases; run state may be recorded under .orbit/.</div>
+                    </div>
+                </div>
+                <p>When you are ready for Copilot to work in the project, run <code>orbit launch "add a health-check endpoint"</code>.</p>
+            </div>
             
             <div class="usage-example">
-                <h3>🚀 First Flight</h3>
+                <h3>🚀 Example mission output</h3>
+                <p>This is an illustrative workflow preview; your mission output depends on the task and Copilot CLI.</p>
                 <div class="terminal">
                     <div class="terminal-header">
                         <span class="terminal-dot red"></span>
@@ -76,6 +98,8 @@
                         <div class="terminal-line output">✓ Implementation complete</div>
                         <div class="terminal-line output">🧪 Phase: test (specialist, ⚡ standard)</div>
                         <div class="terminal-line output">✓ Tests passing</div>
+                        <div class="terminal-line output">👁️  Phase: review (navigator, ⚡ standard)</div>
+                        <div class="terminal-line output">✓ Review complete</div>
                         <div class="terminal-line output">✅ Mission complete!</div>
                     </div>
                 </div>
@@ -125,18 +149,19 @@
         <div class="container">
             <h2>Mission Types</h2>
             <div class="missions-selector">
-                <button class="mission-btn active" onclick="showMission('launch')">🚀 Launch</button>
-                <button class="mission-btn" onclick="showMission('repair')">🔧 Repair</button>
-                <button class="mission-btn" onclick="showMission('warp')">⚡ Warp</button>
-                <button class="mission-btn" onclick="showMission('shields-up')">🛡️ Shields-Up</button>
-                <button class="mission-btn" onclick="showMission('ralph')">🔄 Ralph</button>
-                <button class="mission-btn" onclick="showMission('swarm')">🐝 Swarm</button>
+                <button class="mission-btn active" onclick="showMission('launch', this)">🚀 Launch</button>
+                <button class="mission-btn" onclick="showMission('repair', this)">🔧 Repair</button>
+                <button class="mission-btn" onclick="showMission('warp', this)">⚡ Warp</button>
+                <button class="mission-btn" onclick="showMission('shields-up', this)">🛡️ Shields-Up</button>
+                <button class="mission-btn" onclick="showMission('ralph', this)">🔄 Ralph</button>
+                <button class="mission-btn" onclick="showMission('swarm', this)">🐝 Swarm</button>
             </div>
+            <p class="section-subtitle">These are the configured execution phases. ORBIT includes commit and push instructions in the final phase rather than showing a separate commit phase.</p>
 
             <div id="mission-launch" class="mission-detail active">
                 <div class="mission-header">
                     <h3>🚀 Launch Mission</h3>
-                    <span class="mission-phases">plan → implement → test → review → commit</span>
+                    <span class="mission-phases">plan → implement → test → review</span>
                 </div>
                 <p>Full feature development workflow with comprehensive planning, implementation, testing, and review phases.</p>
                 <div class="code-block">
@@ -153,9 +178,9 @@
             <div id="mission-repair" class="mission-detail">
                 <div class="mission-header">
                     <h3>🔧 Repair Mission</h3>
-                    <span class="mission-phases">debug → implement → test → commit</span>
+                    <span class="mission-phases">debug → implement → test</span>
                 </div>
-                <p>Bug fix workflow with debugging phase, implementation, testing, and commit.</p>
+                <p>Bug fix workflow with debugging, implementation, and testing.</p>
                 <div class="code-block">
                     <code>orbit repair "fix login crash on mobile"</code>
                     <button class="copy-btn" onclick="copyCode(this)">Copy</button>
@@ -170,7 +195,7 @@
             <div id="mission-warp" class="mission-detail">
                 <div class="mission-header">
                     <h3>⚡ Warp Mission</h3>
-                    <span class="mission-phases">implement → commit</span>
+                    <span class="mission-phases">implement</span>
                 </div>
                 <p>Quick changes and simple updates. Minimal overhead for fast iterations.</p>
                 <div class="code-block">
@@ -187,7 +212,7 @@
             <div id="mission-shields-up" class="mission-detail">
                 <div class="mission-header">
                     <h3>🛡️ Shields-Up Mission</h3>
-                    <span class="mission-phases">plan → implement → security → test → review → commit</span>
+                    <span class="mission-phases">plan → implement → security → test → review</span>
                 </div>
                 <p>Security-focused workflow with dedicated security review phase using premium models.</p>
                 <div class="code-block">
@@ -204,7 +229,7 @@
             <div id="mission-ralph" class="mission-detail">
                 <div class="mission-header">
                     <h3>🔄 Ralph Mission (Persistent)</h3>
-                    <span class="mission-phases">implement → test → review → commit (with auto-retry)</span>
+                    <span class="mission-phases">implement → test → review (with auto-retry)</span>
                 </div>
                 <p>Never-give-up mode with automatic retries, model escalation, and crew rotation.</p>
                 <div class="code-block">
@@ -221,7 +246,7 @@
             <div id="mission-swarm" class="mission-detail">
                 <div class="mission-header">
                     <h3>🐝 Swarm Mission (Parallel)</h3>
-                    <span class="mission-phases">plan → parallel execution → review → commit</span>
+                    <span class="mission-phases">plan → parallel execution → review</span>
                 </div>
                 <p>Intelligent parallel execution with dependency awareness and coordinated task distribution.</p>
                 <div class="code-block">
@@ -241,10 +266,10 @@
         <div class="container">
             <h2>Interactive Examples</h2>
             <div class="examples-tabs">
-                <button class="example-tab active" onclick="showExample('feature')">Feature Development</button>
-                <button class="example-tab" onclick="showExample('bugfix')">Bug Fix</button>
-                <button class="example-tab" onclick="showExample('security')">Security</button>
-                <button class="example-tab" onclick="showExample('autonomous')">Autonomous</button>
+                <button class="example-tab active" onclick="showExample('feature', this)">Feature Development</button>
+                <button class="example-tab" onclick="showExample('bugfix', this)">Bug Fix</button>
+                <button class="example-tab" onclick="showExample('security', this)">Security</button>
+                <button class="example-tab" onclick="showExample('autonomous', this)">Autonomous</button>
             </div>
 
             <div id="example-feature" class="example-content active">
@@ -273,8 +298,6 @@
                         <div class="terminal-line output">👁️  Phase: review (navigator, ⚡ standard)</div>
                         <div class="terminal-line output">   Code review in progress...</div>
                         <div class="terminal-line output">   ✓ No issues found</div>
-                        <div class="terminal-line output">📝 Phase: commit (pilot, ⚡ standard)</div>
-                        <div class="terminal-line output">   ✓ Changes committed: feat: add user profile page with avatar upload</div>
                         <div class="terminal-line output">✅ Mission complete! 🎉</div>
                     </div>
                 </div>
@@ -304,8 +327,6 @@
                         <div class="terminal-line output">   Running regression tests...</div>
                         <div class="terminal-line output">   ✓ Original issue resolved</div>
                         <div class="terminal-line output">   ✓ No new failures introduced</div>
-                        <div class="terminal-line output">📝 Phase: commit (pilot, ⚡ standard)</div>
-                        <div class="terminal-line output">   ✓ Committed: fix: add null check for user.email in userService</div>
                         <div class="terminal-line output">✅ Bug fixed! 🐛→✨</div>
                     </div>
                 </div>
@@ -383,7 +404,7 @@
     <section id="playground" class="section">
         <div class="container">
             <h2>Command Playground</h2>
-            <p class="section-subtitle">Try different ORBIT commands and see the expected workflow</p>
+            <p class="section-subtitle">Enter a command to see an illustrative workflow preview. The playground does not run commands or contact AI providers.</p>
             
             <div class="playground">
                 <div class="playground-input">
@@ -396,7 +417,7 @@
                 </div>
 
                 <div class="playground-output">
-                    <div class="output-header">Expected Output:</div>
+                    <div class="output-header">Illustrative Workflow Preview:</div>
                     <div id="playground-result" class="terminal">
                         <div class="terminal-header">
                             <span class="terminal-dot red"></span>
@@ -456,8 +477,8 @@
                     <h3>🔧 Configuration</h3>
                     <ul>
                         <li><a href="#quickstart">Auto-Detection</a></li>
-                        <li>Best Practices YAML</li>
-                        <li>Crew & Model Config</li>
+                        <li><a href="../README.md">Best practices and configuration overview</a></li>
+                        <li><a href="https://github.com/davrock/orbit/tree/main/src/config">Crew and model configuration</a></li>
                     </ul>
                 </div>
             </div>

@@ -5,6 +5,8 @@
 
 **Powered by TypeScript for reliability and type safety!**
 
+ORBIT uses the GitHub Copilot CLI to run development missions. Install and sign in to Copilot CLI before starting a real mission. ORBIT's `--dry-run` previews a workflow without starting Copilot or editing source files; it can still record run state under `.orbit/`.
+
 ---
 
 ## 📋 Table of Contents
@@ -22,6 +24,27 @@
 ---
 
 ## 📦 Installation
+
+### 60-second first run
+
+With Node.js 20+ and the Copilot CLI already installed and authenticated:
+
+```bash
+npm install -g @davrock/orbit
+cd your-project
+orbit init
+orbit --help
+orbit doctor
+orbit launch --dry-run "add a health-check endpoint"
+```
+
+The dry run previews the mission phases without invoking Copilot or editing source files. It can still record run metrics under `.orbit/`. When you are ready to let Copilot work on the project, remove `--dry-run`:
+
+```bash
+orbit launch "add a health-check endpoint"
+```
+
+For a new project, `orbit init` creates the required `.orbit/` state and adds ORBIT instructions to `.github/copilot-instructions.md`. If the project has a `package.json`, it also adds `orbit:*` npm shortcuts. Existing projects that were already initialized can skip it. ORBIT stores project-specific plans, queue items, metrics, and runtime state under `.orbit/`.
 
 ### Option 1: npm (Recommended)
 
@@ -67,9 +90,9 @@ orbit --version   # Check version
 orbit config      # Verify project detection
 ```
 
-### Zero Configuration
+### Project Detection
 
-ORBIT auto-detects everything from your project files:
+ORBIT detects project details from files in the current directory:
 
 - ✅ Project name (package.json, Cargo.toml, go.mod, pom.xml, etc.)
 - ✅ Tech stack (Node, Python, Go, Rust, Java, Ruby, .NET, PHP)
@@ -101,15 +124,17 @@ orbit shields-up "add payment processing" # Security-focused
 
 | Mission | Phases | Use Case |
 |---------|--------|----------|
-| `launch` | plan → implement → test → review → commit | New features |
-| `repair` | debug → implement → test → commit | Bug fixes |
-| `warp` | implement → commit | Quick changes |
-| `mayday` | debug → implement → commit | Hotfixes |
-| `preflight` | test → implement → test → review → commit | TDD workflow |
-| `shields-up` | plan → implement → security → test → review → commit | Security |
-| `dock` | plan → implement → test → document → commit | API development |
-| `transmit` | implement → review → commit | Documentation |
-| `apollo` | all phases | Comprehensive |
+| `launch` | plan → implement → test → review | New features |
+| `repair` | debug → implement → test | Bug fixes |
+| `warp` | implement | Quick changes |
+| `mayday` | debug → implement | Hotfixes |
+| `preflight` | test → implement → test → review | TDD workflow |
+| `shields-up` | plan → implement → security → test → review | Security |
+| `dock` | plan → implement → test → document | API development |
+| `transmit` | implement → review | Documentation |
+| `apollo` | research → plan → implement → test → security → review → document | Comprehensive |
+
+These are the configured execution phases. ORBIT includes commit and push instructions in the final phase rather than displaying a separate `commit` phase.
 
 **Options:**
 ```bash
@@ -135,7 +160,7 @@ orbit cargo-add "Fix bug" -p high   # High priority
 orbit cargo-run                     # Process all
 ```
 
-**Manifest:** `.copilot/cargo_manifest.txt`
+**Manifest:** `.orbit/cargo_manifest.txt`
 
 ```text
 # HIGH PRIORITY
@@ -200,7 +225,7 @@ orbit flight-plan issues plan-001               # → GitHub issues
 | 2 | 8-12 | Standard (default) |
 | 3 | 15+ | Comprehensive |
 
-**Output:** `.copilot/plans/plan-XXX.md`
+**Output:** `.orbit/plans/plan-XXX.md`
 
 ---
 
@@ -222,7 +247,7 @@ orbit fuel   # View usage
 
 ### Best Practices
 
-All agents reference `.copilot/best-practices.yaml`:
+ORBIT ships its default standards file in the package at `dist/config/best-practices.yaml`:
 - Coding standards (TypeScript, Python, JS)
 - Testing patterns (AAA, naming)
 - Security guidelines (OWASP)
@@ -277,11 +302,12 @@ orbit/
 │   ├── workflows/          # Mission control, cargo, etc.
 │   └── utils/              # Output, git, exec
 ├── dist/                   # Compiled JS
-├── .copilot/
-│   ├── best-practices.yaml # Standards
+├── .orbit/
 │   ├── cargo_manifest.txt  # Task queue
 │   ├── plans/              # Flight plans
-│   └── state/              # Runtime state
+│   ├── skills/             # Learned patterns
+│   ├── state/              # Runtime state
+│   └── metrics.json        # Run history
 ├── package.json
 └── tsconfig.json
 ```
@@ -336,6 +362,8 @@ orbit flight-plan issues plan-001
 | `orbit flight-plan new "feat"` | Create plan |
 | `orbit config` | Show configuration |
 | `orbit fuel` | Token usage |
+
+Core missions require the Copilot CLI to be available and authenticated. Optional cross-validation flags use separately configured AI providers; see [AI Provider Integration](https://github.com/davrock/orbit/blob/main/docs/AI_PROVIDER_INTEGRATION.md).
 
 ---
 

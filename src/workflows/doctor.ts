@@ -27,19 +27,19 @@ function checkNodeVersion(): DiagnosticCheck {
   const version = process.version;
   const major = parseInt(version.slice(1).split('.')[0]);
   
-  if (major >= 16) {
+  if (major >= 20) {
     return {
       name: 'Node.js Version',
       status: 'pass',
-      message: `${version} (>= 16.0.0 required)`
+      message: `${version} (>= 20.0.0 required)`
     };
   }
   
   return {
     name: 'Node.js Version',
     status: 'fail',
-    message: `${version} (>= 16.0.0 required)`,
-    fix: 'Install Node.js 16 or higher from https://nodejs.org'
+    message: `${version} (>= 20.0.0 required)`,
+    fix: 'Install Node.js 20 or higher from https://nodejs.org'
   };
 }
 
