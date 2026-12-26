@@ -8,9 +8,13 @@ AI-powered autonomous software development with self-improvement, smart model se
 
 **Now powered by TypeScript for better reliability and type safety!**
 
+Core missions run through the GitHub Copilot CLI, which must be installed and authenticated. Use `--dry-run` to preview a workflow without starting Copilot or editing source files; the run may still record state under `.orbit/`.
+
 📚 **[Interactive Documentation](docs/index.html)** - Try ORBIT commands in the browser playground!
 
 ## Quick Start
+
+Requirements: Node.js 20+ and the GitHub Copilot CLI installed and authenticated.
 
 ### Install
 
@@ -28,6 +32,9 @@ git clone https://github.com/davrock/orbit.git; cd orbit; .\install.ps1
 ### Use
 
 ```bash
+# Initialize a new project once
+orbit init
+
 # Full feature workflow
 orbit launch "add user authentication"
 
@@ -41,24 +48,28 @@ orbit evolve
 orbit config
 ```
 
+For a new project, run `orbit init` once before the first mission. It creates `.orbit/` project state, adds ORBIT instructions to `.github/copilot-instructions.md`, and adds `orbit:*` npm shortcuts when the project has a `package.json`.
+
 ## 🚀 Missions (Workflows)
 
 | Mission | Phases | Use Case |
 |---------|--------|----------|
-| `launch` | plan → implement → test → review → commit | New features |
-| `repair` | debug → implement → test → commit | Bug fixes |
-| `warp` | implement → commit | Quick changes |
-| `mayday` | debug → implement → commit | Hotfixes |
-| `preflight` | test → implement → test → review → commit | TDD workflow |
-| `shields-up` | plan → implement → security → test → review → commit | Security-sensitive |
-| `dock` | plan → implement → test → document → commit | API development |
-| `transmit` | implement → review → commit | Documentation |
+| `launch` | plan → implement → test → review | New features |
+| `repair` | debug → implement → test | Bug fixes |
+| `warp` | implement | Quick changes |
+| `mayday` | debug → implement | Hotfixes |
+| `preflight` | test → implement → test → review | TDD workflow |
+| `shields-up` | plan → implement → security → test → review | Security-sensitive |
+| `dock` | plan → implement → test → document | API development |
+| `transmit` | implement → review | Documentation |
 | `apollo` | all phases | Comprehensive |
-| `ralph` | implement → test → review → commit | **Persistent mode** (never gives up) |
+| `ralph` | implement → test → review | **Persistent mode** (never gives up) |
 | `plan` | interview → requirements | **Requirements gathering** (planning interview) |
-| `ultrawork` | plan → implement → review → commit | **Parallel execution** (independent subtasks) |
-| `swarm` | plan → implement → review → commit | **Coordinated parallel** (with dependencies) |
-| `pipeline` | plan → implement → test → review → commit | **Sequential stages** (handoffs between stages) |
+| `ultrawork` | plan → implement → review | **Parallel execution** (independent subtasks) |
+| `swarm` | plan → implement → review | **Coordinated parallel** (with dependencies) |
+| `pipeline` | plan → implement → test → review | **Sequential stages** (handoffs between stages) |
+
+These are the configured execution phases. ORBIT includes commit and push instructions in the final phase rather than displaying a separate `commit` phase.
 
 ```bash
 orbit missions  # List all
@@ -82,7 +93,7 @@ orbit warp --plan "refactor database layer"
 - **Interactive Interview**: Asks questions via Copilot CLI interaction
 - **Smart Synthesis**: Creates detailed requirements specification from answers
 - **Automatic Integration**: Requirements flow to crew members during execution
-- **Saves Specification**: Stores gathered requirements in `.copilot/state/plan_requirements.json`
+- **Saves Specification**: Stores gathered requirements in `.orbit/state/plan_requirements.json`
 
 **Perfect for:**
 - Features with unclear or incomplete requirements
@@ -254,7 +265,7 @@ See [AI Provider Integration docs](./docs/AI_PROVIDER_INTEGRATION.md) for detail
 
 ## 📚 Best Practices
 
-All crew members reference `.copilot/best-practices.yaml` for standards:
+All crew members use the standards file shipped with ORBIT at `dist/config/best-practices.yaml`:
 - Coding standards (TypeScript, Python, JavaScript)
 - Testing patterns (arrange-act-assert, naming)
 - Security guidelines (OWASP, input validation)
@@ -356,15 +367,13 @@ orbit/
 │   ├── workflows/       # Mission control, launch sequence, etc.
 │   └── utils/           # Output, git, exec utilities
 ├── dist/                # Compiled JavaScript
-├── .copilot/
-│   ├── crew.yaml        # Crew definitions
-│   ├── missions.yaml    # Mission definitions
-│   ├── best-practices.yaml # Standards reference
-│   ├── models.yaml      # Model selection config
-│   ├── cargo_manifest.txt # Task queue
-│   ├── config.sh        # Legacy shell config
-│   ├── plans/           # Generated flight plans
-│   └── state/           # Runtime state
+├── .orbit/              # Per-project state created by `orbit init`
+│   ├── cargo_manifest.txt
+│   ├── plans/
+│   ├── skills/
+│   ├── state/
+│   └── metrics.json
+├── docs/                # Interactive playground and guides
 ├── package.json
 ├── tsconfig.json
 ├── QUICKSTART.md
@@ -428,7 +437,7 @@ git push origin feature/your-improvement
 - 🌍 Add translations
 - 🎨 Enhance UI/UX
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
+See the [documentation index](docs/README.md) for available guides.
 
 ## License
 

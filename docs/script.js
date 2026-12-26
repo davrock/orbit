@@ -1,7 +1,7 @@
 // Mission data
 const missions = {
     launch: {
-        phases: 'plan → implement → test → review → commit',
+        phases: 'plan → implement → test → review',
         description: 'Full feature development workflow',
         output: [
             '🚀 Mission: launch | Task: {task}',
@@ -17,13 +17,11 @@ const missions = {
             '👁️  Phase: review (navigator, ⚡ standard)',
             '   Code review in progress...',
             '   ✓ Review approved',
-            '📝 Phase: commit (pilot, ⚡ standard)',
-            '   ✓ Changes committed',
             '✅ Mission complete! 🎉'
         ]
     },
     repair: {
-        phases: 'debug → implement → test → commit',
+        phases: 'debug → implement → test',
         description: 'Bug fix with root cause analysis',
         output: [
             '🔧 Mission: repair | Task: {task}',
@@ -36,26 +34,22 @@ const missions = {
             '🧪 Phase: test (specialist, ⚡ standard)',
             '   Running regression tests...',
             '   ✓ Issue resolved',
-            '📝 Phase: commit (pilot, ⚡ standard)',
-            '   ✓ Fix committed',
             '✅ Bug fixed! 🐛→✨'
         ]
     },
     warp: {
-        phases: 'implement → commit',
+        phases: 'implement',
         description: 'Quick change without extensive planning',
         output: [
             '⚡ Mission: warp | Task: {task}',
             '⚙️  Phase: implement (pilot, ⚡ standard)',
             '   Making quick changes...',
             '   ✓ Changes complete',
-            '📝 Phase: commit (pilot, ⚡ standard)',
-            '   ✓ Committed',
             '✅ Quick change complete! ⚡'
         ]
     },
     'shields-up': {
-        phases: 'plan → implement → security → test → review → commit',
+        phases: 'plan → implement → security → test → review',
         description: 'Security-focused development',
         output: [
             '🛡️  Mission: shields-up | Task: {task}',
@@ -76,7 +70,7 @@ const missions = {
         ]
     },
     ralph: {
-        phases: 'implement → test → review → commit (with retry)',
+        phases: 'implement → test → review (with retry)',
         description: 'Persistent mode with automatic retries',
         output: [
             '🔄 Mission: ralph | Task: {task}',
@@ -89,13 +83,11 @@ const missions = {
             '👁️  Phase: review (navigator, ⚡ standard)',
             '   Code review...',
             '   ✓ Review approved',
-            '📝 Phase: commit (pilot, ⚡ standard)',
-            '   ✓ Committed',
             '✅ Mission complete with persistence! 💪'
         ]
     },
     swarm: {
-        phases: 'plan → parallel execution → review → commit',
+        phases: 'plan → parallel execution → review',
         description: 'Parallel execution with dependency management',
         output: [
             '🐝 Mission: swarm | Task: {task}',
@@ -155,7 +147,7 @@ function copyCode(button) {
 }
 
 // Show mission details
-function showMission(missionId) {
+function showMission(missionId, button) {
     // Hide all mission details
     document.querySelectorAll('.mission-detail').forEach(detail => {
         detail.classList.remove('active');
@@ -173,11 +165,11 @@ function showMission(missionId) {
     }
     
     // Highlight active button
-    event.target.classList.add('active');
+    button?.classList.add('active');
 }
 
 // Show example
-function showExample(exampleId) {
+function showExample(exampleId, button) {
     // Hide all examples
     document.querySelectorAll('.example-content').forEach(content => {
         content.classList.remove('active');
@@ -195,7 +187,7 @@ function showExample(exampleId) {
     }
     
     // Highlight active tab
-    event.target.classList.add('active');
+    button?.classList.add('active');
 }
 
 // Set command in playground

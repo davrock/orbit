@@ -184,7 +184,7 @@ orbit launch "implement OAuth2 flow" \
   --premium
 
 # View results in flight log
-cat .copilot/state/flight_log.md
+cat .orbit/state/flight_log.md
 ```
 
 ## Troubleshooting
@@ -220,6 +220,6 @@ Low consensus - significant concerns from multiple providers
 
 ## See Also
 
-- [Model Selection Guide](../README.md#model-tiers)
-- [Mission Types](../README.md#missions)
-- [Best Practices](../.copilot/best-practices.yaml)
+- [Model Selection Guide](../README.md)
+- [Mission Types](../README.md)
+- [Best Practices](../README.md)

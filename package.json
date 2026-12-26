@@ -1,6 +1,6 @@
 {
   "name": "@davrock/orbit",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "🛸 ORBIT - Orchestrated Robotic Build & Integration Toolkit. AI-powered autonomous software development.",
   "type": "module",
   "main": "dist/cli/index.js",
@@ -10,6 +10,7 @@
   "files": [
     "dist",
     "scripts/postbuild.mjs",
+    "docs",
     "README.md",
     "README.de.md",
     "README.es.md",
@@ -25,7 +26,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsc && node scripts/postbuild.mjs",
+    "build": "npm run clean && tsc -p tsconfig.build.json && node scripts/postbuild.mjs",
     "dev": "tsx src/cli/index.ts",
     "start": "node dist/cli/index.js",
     "test": "vitest run",
@@ -52,14 +53,14 @@
     "copilot",
     "cli"
   ],
-  "author": "",
+  "author": "David Rockett",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/davrock/orbit/issues"
   },
   "homepage": "https://github.com/davrock/orbit#readme",
   "engines": {
-    "node": ">=16"
+    "node": ">=20"
   },
   "dependencies": {
     "chalk": "^5.6.2",

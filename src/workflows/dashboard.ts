@@ -633,7 +633,7 @@ ${buildMissionComposerSection(data)}
   </div>
   
   <footer>
-    Generated ${new Date().toISOString()} · ORBIT v1.0.0 · Refresh: <code>orbit dashboard --generate</code>
+    Generated ${new Date().toISOString()} · ORBIT v1.1.0 · Refresh: <code>orbit dashboard --generate</code>
   </footer>
   
 ${buildDashboardScript()}

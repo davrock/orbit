@@ -15,6 +15,14 @@ cd docs && python3 -m http.server 8000
 ```
 Then visit: http://localhost:8000
 
+## System Diagnostics
+
+Run `orbit doctor --json` for a single machine-readable JSON health report:
+
+```bash
+orbit doctor --json
+```
+
 ## 📋 What's Inside
 
 | Section | What You'll Find |
@@ -202,6 +210,6 @@ Works without JS but interactive features disabled.
 
 **Status**: ✅ Production Ready
 **Created**: 2026-02-06
-**Version**: 1.0.0
+**Version**: 1.1.0
 
 🚀 "Houston, we have documentation!"
