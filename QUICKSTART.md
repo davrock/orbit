@@ -35,6 +35,7 @@ cd your-project
 orbit init
 orbit --help
 orbit doctor
+orbit doctor --json
 orbit launch --dry-run "add a health-check endpoint"
 ```
 

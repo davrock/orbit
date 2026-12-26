@@ -9,11 +9,19 @@ import { colors, printSection, printSuccess, printError, printWarning, printInfo
 import { execQuiet } from '../utils/exec.js';
 import { getConfigPaths } from '../utils/paths.js';
 
-interface DiagnosticCheck {
+export interface DiagnosticCheck {
   name: string;
   status: 'pass' | 'fail' | 'warn' | 'info';
   message: string;
   fix?: string;
+}
+
+export interface DoctorJsonResult {
+  version: string;
+  nodeVersion: string;
+  nodeSupported: boolean;
+  ok: boolean;
+  checks: DiagnosticCheck[];
 }
 
 interface DiagnosticResult {
@@ -330,14 +338,69 @@ function checkStateFiles(): DiagnosticCheck {
   };
 }
 
-export async function runDoctor(): Promise<void> {
+function collectDoctorChecks(): DiagnosticCheck[] {
+  const checks: DiagnosticCheck[] = [];
+  checks.push(checkNodeVersion());
+  checks.push(checkGitInstalled());
+  checks.push(checkGitHubCLI());
+  checks.push(checkGitRepository());
+  checks.push(checkProjectConfig());
+  checks.push(checkTypeChecker());
+  checks.push(checkTestRunner());
+  checks.push(checkLinter());
+  checks.push(checkCopilotDirectory());
+  checks.push(checkBestPractices());
+  checks.push(checkFlightLog());
+  checks.push(checkStateFiles());
+  checks.push(checkWritePermissions());
+  checks.push(checkDiskSpace());
+  return checks;
+}
+
+function getOrbitVersion(): string {
+  try {
+    const packagePath = new URL('../../package.json', import.meta.url);
+    const packageData = JSON.parse(readFileSync(packagePath, 'utf-8')) as { version?: string };
+    return packageData.version ?? 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
+
+export function buildDoctorJsonResult(
+  checks: DiagnosticCheck[],
+  nodeVersion: string = process.version,
+  version: string = getOrbitVersion()
+): DoctorJsonResult {
+  const nodeSupported = !checks.some((check) =>
+    check.name === 'Node.js Version' && check.status === 'fail'
+  );
+  return {
+    version,
+    nodeVersion,
+    nodeSupported,
+    ok: !checks.some((check) => check.status === 'fail'),
+    checks
+  };
+}
+
+export async function runDoctor(options: { json?: boolean } = {}): Promise<void> {
+  const checks = collectDoctorChecks();
+
+  if (options.json) {
+    const result = buildDoctorJsonResult(checks);
+    console.log(JSON.stringify(result));
+    if (!result.ok) {
+      process.exitCode = 1;
+    }
+    return;
+  }
+
   console.log(colors.primary(`
 ╔══════════════════════════════════════════════════════════════╗
 ║  🩺 ORBIT Doctor - System Diagnostics                        ║
 ╚══════════════════════════════════════════════════════════════╝
 `));
-
-  const checks: DiagnosticCheck[] = [];
 
   printSection('System Requirements');
   checks.push(checkNodeVersion());

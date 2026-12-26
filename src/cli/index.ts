@@ -552,8 +552,9 @@ program
 program
   .command('doctor')
   .description('Run system diagnostics and check installation')
-  .action(async () => {
-    await runDoctor();
+  .option('--json', 'Output diagnostics as JSON')
+  .action(async (options: { json?: boolean }) => {
+    await runDoctor({ json: options.json });
   });
 
 program.parse();
