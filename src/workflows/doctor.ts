@@ -390,9 +390,7 @@ export async function runDoctor(options: { json?: boolean } = {}): Promise<void>
   if (options.json) {
     const result = buildDoctorJsonResult(checks);
     console.log(JSON.stringify(result));
-    if (!result.ok) {
-      process.exitCode = 1;
-    }
+    process.exitCode = result.ok ? 0 : 1;
     return;
   }
 

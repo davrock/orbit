@@ -50,9 +50,32 @@ describe('doctor JSON diagnostics', () => {
       expect(result).toHaveProperty('nodeSupported');
       expect(result).toHaveProperty('ok');
       expect(result).toHaveProperty('checks');
+      expect(process.exitCode).toBe(result.ok ? 0 : 1);
     } finally {
       log.mockRestore();
       process.exitCode = previousExitCode;
     }
+  });
+
+  it('uses exit code 0 for a passing result', () => {
+    const previousExitCode = process.exitCode;
+    const result = buildDoctorJsonResult([
+      { name: 'Node.js Version', status: 'pass', message: 'supported' }
+    ], 'v20.0.0', '1.1.0');
+
+    process.exitCode = result.ok ? 0 : 1;
+    expect(process.exitCode).toBe(0);
+    process.exitCode = previousExitCode;
+  });
+
+  it('uses exit code 1 for a failing result', () => {
+    const previousExitCode = process.exitCode;
+    const result = buildDoctorJsonResult([
+      { name: 'Write Permissions', status: 'fail', message: 'cannot write' }
+    ], 'v20.0.0', '1.1.0');
+
+    process.exitCode = result.ok ? 0 : 1;
+    expect(process.exitCode).toBe(1);
+    process.exitCode = previousExitCode;
   });
 });

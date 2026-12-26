@@ -23,7 +23,7 @@ const liveShellUnavailable = (() => {
     const error = probe.error as NodeJS.ErrnoException | undefined;
     return error?.code === 'EPERM';
   } catch {
-    return true;
+    return false;
   }
 })();
 
@@ -73,90 +73,6 @@ describe.skipIf(liveShellUnavailable)('live-shell integration', () => {
     it('should handle empty output', () => {
       const result = execQuiet('true');
       expect(result).toBe('');
-  });
-
-  describe('mocked child_process unit tests', () => {
-    it('exec maps a mocked success', () => {
-      const execSyncMock = vi.mocked(execSync);
-      execSyncMock.mockImplementationOnce(() => 'ok\n');
-      expect(exec('echo ok')).toEqual({
-        stdout: 'ok\n',
-        stderr: '',
-        exitCode: 0,
-        success: true
-      });
-    });
-
-    it('exec maps a mocked failure', () => {
-      const execSyncMock = vi.mocked(execSync);
-      execSyncMock.mockImplementationOnce(() => {
-        throw { status: 7, stdout: 'partial', stderr: 'failed' };
-      });
-      expect(exec('exit 7')).toEqual({
-        stdout: 'partial',
-        stderr: 'failed',
-        exitCode: 7,
-        success: false
-      });
-    });
-
-    it('execQuiet maps mocked success and failure', () => {
-      const execSyncMock = vi.mocked(execSync);
-      execSyncMock.mockImplementationOnce(() => 'quiet\n');
-      expect(execQuiet('echo quiet')).toBe('quiet');
-      execSyncMock.mockImplementationOnce(() => {
-        throw new Error('failed');
-      });
-      expect(execQuiet('false')).toBeUndefined();
-    });
-
-    it('commandExists maps mocked success and failure', () => {
-      const execSyncMock = vi.mocked(execSync);
-      execSyncMock.mockImplementationOnce(() => '/usr/bin/node\n');
-      expect(commandExists('node')).toBe(true);
-      execSyncMock.mockImplementationOnce(() => {
-        throw new Error('missing');
-      });
-      expect(commandExists('missing')).toBe(false);
-    });
-
-    it('execAsync maps mocked close success and failure', async () => {
-      const spawnMock = vi.mocked(spawn);
-      const success = createMockChildProcess('ok', '', 0);
-      spawnMock.mockReturnValueOnce(success as unknown as ReturnType<typeof spawn>);
-      await expect(execAsync('echo', ['ok'])).resolves.toMatchObject({
-        stdout: 'ok',
-        stderr: '',
-        exitCode: 0,
-        success: true
-      });
-
-      const failure = createMockChildProcess('', 'bad', 2);
-      spawnMock.mockReturnValueOnce(failure as unknown as ReturnType<typeof spawn>);
-      await expect(execAsync('bad-command')).resolves.toMatchObject({
-        stdout: '',
-        stderr: 'bad',
-        exitCode: 2,
-        success: false
-      });
-    });
-
-    it('execAsync maps mocked spawn errors', async () => {
-      const spawnMock = vi.mocked(spawn);
-      const child = new EventEmitter() as EventEmitter & {
-        stdout: PassThrough;
-        stderr: PassThrough;
-      };
-      child.stdout = new PassThrough();
-      child.stderr = new PassThrough();
-      spawnMock.mockReturnValueOnce(child as unknown as ReturnType<typeof spawn>);
-      queueMicrotask(() => child.emit('error', new Error('spawn denied')));
-      await expect(execAsync('blocked')).resolves.toMatchObject({
-        exitCode: 1,
-        success: false,
-        stderr: 'spawn denied'
-      });
-    });
   });
 
   describe('exec', () => {
@@ -482,6 +398,90 @@ describe.skipIf(liveShellUnavailable)('live-shell integration', () => {
       expect(result.stdout).toContain('test');
     });
   });
+  });
+});
+
+describe('mocked child_process unit tests', () => {
+  it('exec maps a mocked success', () => {
+    const execSyncMock = vi.mocked(execSync);
+    execSyncMock.mockImplementationOnce(() => 'ok\n');
+    expect(exec('echo ok')).toEqual({
+      stdout: 'ok\n',
+      stderr: '',
+      exitCode: 0,
+      success: true
+    });
+  });
+
+  it('exec maps a mocked failure', () => {
+    const execSyncMock = vi.mocked(execSync);
+    execSyncMock.mockImplementationOnce(() => {
+      throw { status: 7, stdout: 'partial', stderr: 'failed' };
+    });
+    expect(exec('exit 7')).toEqual({
+      stdout: 'partial',
+      stderr: 'failed',
+      exitCode: 7,
+      success: false
+    });
+  });
+
+  it('execQuiet maps mocked success and failure', () => {
+    const execSyncMock = vi.mocked(execSync);
+    execSyncMock.mockImplementationOnce(() => 'quiet\n');
+    expect(execQuiet('echo quiet')).toBe('quiet');
+    execSyncMock.mockImplementationOnce(() => {
+      throw new Error('failed');
+    });
+    expect(execQuiet('false')).toBeUndefined();
+  });
+
+  it('commandExists maps mocked success and failure', () => {
+    const execSyncMock = vi.mocked(execSync);
+    execSyncMock.mockImplementationOnce(() => '/usr/bin/node\n');
+    expect(commandExists('node')).toBe(true);
+    execSyncMock.mockImplementationOnce(() => {
+      throw new Error('missing');
+    });
+    expect(commandExists('missing')).toBe(false);
+  });
+
+  it('execAsync maps mocked close success and failure', async () => {
+    const spawnMock = vi.mocked(spawn);
+    const success = createMockChildProcess('ok', '', 0);
+    spawnMock.mockReturnValueOnce(success as unknown as ReturnType<typeof spawn>);
+    await expect(execAsync('echo', ['ok'])).resolves.toMatchObject({
+      stdout: 'ok',
+      stderr: '',
+      exitCode: 0,
+      success: true
+    });
+
+    const failure = createMockChildProcess('', 'bad', 2);
+    spawnMock.mockReturnValueOnce(failure as unknown as ReturnType<typeof spawn>);
+    await expect(execAsync('bad-command')).resolves.toMatchObject({
+      stdout: '',
+      stderr: 'bad',
+      exitCode: 2,
+      success: false
+    });
+  });
+
+  it('execAsync maps mocked spawn errors', async () => {
+    const spawnMock = vi.mocked(spawn);
+    const child = new EventEmitter() as EventEmitter & {
+      stdout: PassThrough;
+      stderr: PassThrough;
+    };
+    child.stdout = new PassThrough();
+    child.stderr = new PassThrough();
+    spawnMock.mockReturnValueOnce(child as unknown as ReturnType<typeof spawn>);
+    queueMicrotask(() => child.emit('error', new Error('spawn denied')));
+    await expect(execAsync('blocked')).resolves.toMatchObject({
+      exitCode: 1,
+      success: false,
+      stderr: 'spawn denied'
+    });
   });
 });
 
