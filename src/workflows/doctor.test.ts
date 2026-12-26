@@ -57,25 +57,43 @@ describe('doctor JSON diagnostics', () => {
     }
   });
 
-  it('uses exit code 0 for a passing result', () => {
+  it('runDoctor sets exit code 0 for passing JSON checks', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     const previousExitCode = process.exitCode;
-    const result = buildDoctorJsonResult([
-      { name: 'Node.js Version', status: 'pass', message: 'supported' }
-    ], 'v20.0.0', '1.1.0');
+    process.exitCode = undefined;
 
-    process.exitCode = result.ok ? 0 : 1;
-    expect(process.exitCode).toBe(0);
-    process.exitCode = previousExitCode;
+    try {
+      await runDoctor({
+        json: true,
+        checks: [{ name: 'Node.js Version', status: 'pass', message: 'supported' }]
+      });
+
+      expect(process.exitCode).toBe(0);
+      const output = JSON.parse(log.mock.calls[0]?.[0] as string) as Record<string, unknown>;
+      expect(output.ok).toBe(true);
+    } finally {
+      log.mockRestore();
+      process.exitCode = previousExitCode;
+    }
   });
 
-  it('uses exit code 1 for a failing result', () => {
+  it('runDoctor sets exit code 1 for failing JSON checks', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     const previousExitCode = process.exitCode;
-    const result = buildDoctorJsonResult([
-      { name: 'Write Permissions', status: 'fail', message: 'cannot write' }
-    ], 'v20.0.0', '1.1.0');
+    process.exitCode = undefined;
 
-    process.exitCode = result.ok ? 0 : 1;
-    expect(process.exitCode).toBe(1);
-    process.exitCode = previousExitCode;
+    try {
+      await runDoctor({
+        json: true,
+        checks: [{ name: 'Write Permissions', status: 'fail', message: 'cannot write' }]
+      });
+
+      expect(process.exitCode).toBe(1);
+      const output = JSON.parse(log.mock.calls[0]?.[0] as string) as Record<string, unknown>;
+      expect(output.ok).toBe(false);
+    } finally {
+      log.mockRestore();
+      process.exitCode = previousExitCode;
+    }
   });
 });

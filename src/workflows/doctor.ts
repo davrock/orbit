@@ -384,8 +384,10 @@ export function buildDoctorJsonResult(
   };
 }
 
-export async function runDoctor(options: { json?: boolean } = {}): Promise<void> {
-  const checks = collectDoctorChecks();
+export async function runDoctor(
+  options: { json?: boolean; checks?: DiagnosticCheck[] } = {}
+): Promise<void> {
+  const checks = options.checks ?? collectDoctorChecks();
 
   if (options.json) {
     const result = buildDoctorJsonResult(checks);
